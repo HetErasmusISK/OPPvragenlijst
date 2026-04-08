@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn Gegevens - ISK Leerling Vragenlijst</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .intro-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .intro-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .question-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .question-hint {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Mijn Gegevens</h1>
+            <p>ISK Leerling Vragenlijst</p>
+        </div>
+
+        <div class="content">
+            <div class="intro-box">
+                <h3>👋 Hallo!</h3>
+                <p>Deze vragenlijst helpt ons om jou beter te leren kennen. Vul de vragen zo eerlijk mogelijk in. Je antwoorden helpen je mentor om een goed leerplan voor jou te maken.</p>
+            </div>
+
+            <form id="leerlingForm">
+                <!-- Persoonlijke Gegevens -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="icon">👤</span>
+                        <span>Over mezelf</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Mijn voornaam *</label>
+                        <input type="text" name="voornaam" required>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Mijn leeftijd *</label>
+                        <input type="number" name="leeftijd" min="12" max="20" required>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Mijn land van herkomst *</label>
+                        <input type="text" name="land" required>
+                    </div>
+                </div>
+
+                <!-- Gezinssituatie -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="icon">🏠</span>
+                        <span>Mijn thuis</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Met wie woon ik? *</label>
+                        <span class="question-hint">Bijvoorbeeld: vader en moeder, alleen moeder, oma en opa, voogd, in een opvanghuis...</span>
+                        <textarea name="gezinssamenstelling" required></textarea>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Hoeveel broers en zussen heb ik?</label>
+                        <input type="text" name="broerszussen" placeholder="Bijvoorbeeld: 2 broers en 1 zus">
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Waar woon ik? *</label>
+                        <select name="woonsituatie" required>
+                            <option value="">Kies een optie...</option>
+                            <option value="huis">In een huis/appartement</option>
+                            <option value="azc">In een AZC (asielzoekerscentrum)</option>
+                            <option value="opvang">In een opvanghuis</option>
+                            <option value="anders">Anders</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Spreken mijn ouders/verzorgers Nederlands? *</label>
+                        <select name="ouders_nederlands" required>
+                            <option value="">Kies een optie...</option>
+                            <option value="ja">Ja, goed</option>
+                            <option value="beetje">Een beetje</option>
+                            <option value="nee">Nee, niet</option>
+                            <option value="nvt">Niet van toepassing (ik woon zonder ouders)</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Zijn er bijzondere dingen thuis?</label>
+                        <span class="question-hint">Bijvoorbeeld: een ziek familielid, veel verhuizingen, weinig geld, religieuze regels...</span>
+                        <textarea name="bijzonderheden_thuis" placeholder="Je mag dit leeg laten als je het liever niet vertelt"></textarea>
+                    </div>
+                </div>
+
+                <!-- Interesses & Vrijetijd -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="icon">⚽</span>
+                        <span>Wat ik leuk vind</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Mijn hobby's en wat ik in mijn vrije tijd doe *</label>
+                        <span class="question-hint">Bijvoorbeeld: voetballen, gamen, tekenen, muziek luisteren, TikTok kijken...</span>
+                        <textarea name="hobbys" required></textarea>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Sport ik in een club of vereniging?</label>
+                        <select name="sport_club">
+                            <option value="">Kies een optie...</option>
+                            <option value="ja">Ja</option>
+                            <option value="nee">Nee</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Heb ik vrienden buiten school? *</label>
+                        <select name="vrienden_buiten_school" required>
+                            <option value="">Kies een optie...</option>
+                            <option value="ja_veel">Ja, veel</option>
+                            <option value="ja_paar">Ja, een paar</option>
+                            <option value="nee">Nee, nog niet</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Waar ben ik goed in? Wat zijn mijn sterke punten? *</label>
+                        <span class="question-hint">Bijvoorbeeld: ik ben creatief, ik help graag anderen, ik ben goed in rekenen, ik werk hard...</span>
+                        <textarea name="kwaliteiten" required></textarea>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Waar ben ik in geïnteresseerd? *</label>
+                        <span class="question-hint">Bijvoorbeeld: computers, koken, zorg, bouwen, mode, dieren...</span>
+                        <textarea name="interesses" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Toekomst -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="icon">🎯</span>
+                        <span>Mijn toekomst</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Wat wil ik later worden? Wat voor werk wil ik doen? *</label>
+                        <span class="question-hint">Het mag ook zijn: ik weet het nog niet</span>
+                        <textarea name="toekomstperspectief" required></textarea>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Welke vakken op school vind ik het leukst? *</label>
+                        <textarea name="favoriete_vakken" required></textarea>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Welke vakken vind ik moeilijk?</label>
+                        <textarea name="moeilijke_vakken"></textarea>
+                    </div>
+                </div>
+
+                <!-- Gezondheid -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="icon">💊</span>
+                        <span>Mijn gezondheid</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Gebruik ik medicijnen?</label>
+                        <select name="medicijngebruik">
+                            <option value="">Kies een optie...</option>
+                            <option value="ja">Ja</option>
+                            <option value="nee">Nee</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Zijn er dingen met mijn gezondheid die de school moet weten?</label>
+                        <span class="question-hint">Bijvoorbeeld: ADHD, dyslexie, angsten, lichamelijke beperkingen... Je mag dit leeg laten.</span>
+                        <textarea name="medisch_bijzonderheden" placeholder="Je mag dit leeg laten als je het liever niet vertelt"></textarea>
+                    </div>
+                </div>
+
+                <!-- Overig -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="icon">💭</span>
+                        <span>Nog iets...</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Is er nog iets anders dat ik wil vertellen?</label>
+                        <span class="question-hint">Bijvoorbeeld: dingen die mij helpen om beter te leren, wat ik moeilijk vind, wat ik graag wil...</span>
+                        <textarea name="overig"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        🔄 Opnieuw beginnen
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        📧 Versturen naar mentor
+                    </button>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    ✅ Je antwoorden zijn verstuurd! Check je e-mail programma om de e-mail te verzenden.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auto-save naar localStorage
+        const form = document.getElementById('leerlingForm');
+        const inputs = form.querySelectorAll('input, textarea, select');
+
+        // Laad opgeslagen data
+        inputs.forEach(input => {
+            const saved = localStorage.getItem('leerling_' + input.name);
+            if (saved && input.type !== 'submit') {
+                input.value = saved;
+            }
+
+            // Save on change
+            input.addEventListener('change', () => {
+                localStorage.setItem('leerling_' + input.name, input.value);
+            });
+
+            input.addEventListener('input', () => {
+                localStorage.setItem('leerling_' + input.name, input.value);
+            });
+        });
+
+        // Form submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const data = {
+                timestamp: new Date().toISOString(),
+                antwoorden: {}
+            };
+
+            for (let [key, value] of formData.entries()) {
+                data.antwoorden[key] = value;
+            }
+
+            // Maak e-mail body
+            const emailBody = `Beste meneer Snijder,
+
+Hierbij stuur ik mijn ingevulde vragenlijst voor het OPP.
+
+Mijn gegevens:
+Naam: ${data.antwoorden.voornaam || '[Niet ingevuld]'}
+Leeftijd: ${data.antwoorden.leeftijd || '[Niet ingevuld]'}
+Land van herkomst: ${data.antwoorden.land || '[Niet ingevuld]'}
+
+--- MIJN THUIS ---
+Met wie ik woon: ${data.antwoorden.gezinssamenstelling || '[Niet ingevuld]'}
+Broers en zussen: ${data.antwoorden.broerszussen || '[Niet ingevuld]'}
+Waar ik woon: ${data.antwoorden.woonsituatie || '[Niet ingevuld]'}
+Ouders spreken Nederlands: ${data.antwoorden.ouders_nederlands || '[Niet ingevuld]'}
+Bijzonderheden thuis: ${data.antwoorden.bijzonderheden_thuis || '[Niet ingevuld]'}
+
+--- WAT IK LEUK VIND ---
+Mijn hobby's: ${data.antwoorden.hobbys || '[Niet ingevuld]'}
+Sport in club: ${data.antwoorden.sport_club || '[Niet ingevuld]'}
+Vrienden buiten school: ${data.antwoorden.vrienden_buiten_school || '[Niet ingevuld]'}
+Waar ik goed in ben: ${data.antwoorden.kwaliteiten || '[Niet ingevuld]'}
+Mijn interesses: ${data.antwoorden.interesses || '[Niet ingevuld]'}
+
+--- MIJN TOEKOMST ---
+Wat ik later wil worden: ${data.antwoorden.toekomstperspectief || '[Niet ingevuld]'}
+Favoriete vakken: ${data.antwoorden.favoriete_vakken || '[Niet ingevuld]'}
+Moeilijke vakken: ${data.antwoorden.moeilijke_vakken || '[Niet ingevuld]'}
+
+--- MIJN GEZONDHEID ---
+Medicijngebruik: ${data.antwoorden.medicijngebruik || '[Niet ingevuld]'}
+Medische bijzonderheden: ${data.antwoorden.medisch_bijzonderheden || '[Niet ingevuld]'}
+
+--- OVERIG ---
+Nog iets anders: ${data.antwoorden.overig || '[Niet ingevuld]'}
+
+Datum ingevuld: ${new Date().toLocaleDateString('nl-NL')}
+
+Met vriendelijke groet,
+${data.antwoorden.voornaam || '[Leerling]'}`;
+
+            // Ook JSON als attachment (als fallback)
+            const jsonData = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            // Open mailto met e-mail body
+            const mailtoLink = `mailto:b.snijder@het-erasmus.nl?subject=Leerling Vragenlijst - ${data.antwoorden.voornaam || 'Onbekend'}&body=${encodeURIComponent(emailBody)}`;
+            
+            window.location.href = mailtoLink;
+
+            // Show success
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 8000);
+
+            // Download ook JSON backup
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `leerling_gegevens_${data.antwoorden.voornaam || 'onbekend'}_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        });
+
+        function resetForm() {
+            if (confirm('Weet je zeker dat je alle antwoorden wilt wissen?')) {
+                inputs.forEach(input => {
+                    localStorage.removeItem('leerling_' + input.name);
+                });
+                form.reset();
+            }
+        }
+    </script>
+</body>
+</html>
