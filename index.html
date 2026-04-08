@@ -362,27 +362,85 @@
                     </div>
 
                     <div class="question">
-                        <label class="question-label">Hoeveel broers en zussen heb ik?</label>
-                        <div class="radio-group">
-                            <label class="radio-item">
-                                <input type="radio" name="broerszussen" value="Geen">
-                                <span>Geen</span>
+                        <label class="question-label">Hoeveel broers heb ik?</label>
+                        <div class="radio-group" style="flex-direction: row; flex-wrap: wrap;">
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="0">
+                                <span>0</span>
                             </label>
-                            <label class="radio-item">
-                                <input type="radio" name="broerszussen" value="1">
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="1">
                                 <span>1</span>
                             </label>
-                            <label class="radio-item">
-                                <input type="radio" name="broerszussen" value="2">
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="2">
                                 <span>2</span>
                             </label>
-                            <label class="radio-item">
-                                <input type="radio" name="broerszussen" value="3">
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="3">
                                 <span>3</span>
                             </label>
-                            <label class="radio-item">
-                                <input type="radio" name="broerszussen" value="4 of meer">
-                                <span>4 of meer</span>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="4">
+                                <span>4</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="5">
+                                <span>5</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="6">
+                                <span>6</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="7">
+                                <span>7</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_broers" value="8+">
+                                <span>8+</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">Hoeveel zussen heb ik?</label>
+                        <div class="radio-group" style="flex-direction: row; flex-wrap: wrap;">
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="0">
+                                <span>0</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="1">
+                                <span>1</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="2">
+                                <span>2</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="3">
+                                <span>3</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="4">
+                                <span>4</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="5">
+                                <span>5</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="6">
+                                <span>6</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="7">
+                                <span>7</span>
+                            </label>
+                            <label class="radio-item" style="flex: 0 0 auto; min-width: 60px;">
+                                <input type="radio" name="aantal_zussen" value="8+">
+                                <span>8+</span>
                             </label>
                         </div>
                     </div>
@@ -948,7 +1006,8 @@ Land van herkomst: ${data.antwoorden.land || '[Niet ingevuld]'}
 
 --- MIJN THUIS ---
 Met wie ik woon: ${data.antwoorden.gezinssamenstelling || '[Niet ingevuld]'}${data.antwoorden.gezinssamenstelling_anders ? ' - ' + data.antwoorden.gezinssamenstelling_anders : ''}
-Broers en zussen: ${data.antwoorden.broerszussen || '[Niet ingevuld]'}
+Aantal broers: ${data.antwoorden.aantal_broers || '[Niet ingevuld]'}
+Aantal zussen: ${data.antwoorden.aantal_zussen || '[Niet ingevuld]'}
 Waar ik woon: ${data.antwoorden.woonsituatie || '[Niet ingevuld]'}${data.antwoorden.woonsituatie_anders ? ' - ' + data.antwoorden.woonsituatie_anders : ''}
 Ouders spreken Nederlands: ${data.antwoorden.ouders_nederlands || '[Niet ingevuld]'}
 Bijzonderheden thuis: ${data.antwoorden.bijzonderheden_thuis || '[Niet ingevuld]'}
