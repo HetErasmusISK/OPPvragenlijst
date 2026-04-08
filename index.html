@@ -78,29 +78,32 @@
         }
 
         .question {
-            margin-bottom: 25px;
+            margin-bottom: 30px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
         }
 
         .question-label {
             display: block;
             font-weight: 600;
             color: #333;
-            margin-bottom: 8px;
-            font-size: 1.05em;
+            margin-bottom: 15px;
+            font-size: 1.1em;
         }
 
         .question-hint {
             display: block;
             font-size: 0.9em;
             color: #666;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             font-style: italic;
         }
 
         input[type="text"],
         input[type="number"],
-        textarea,
-        select {
+        textarea {
             width: 100%;
             padding: 12px 15px;
             border: 2px solid #e0e0e0;
@@ -112,8 +115,7 @@
 
         input[type="text"]:focus,
         input[type="number"]:focus,
-        textarea:focus,
-        select:focus {
+        textarea:focus {
             outline: none;
             border-color: #667eea;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
@@ -124,23 +126,83 @@
             resize: vertical;
         }
 
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-item:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .radio-item.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .other-input {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .other-input.show {
+            display: block;
+        }
+
         .checkbox-group {
             display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 10px;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .checkbox-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-item:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
         }
 
         .checkbox-item input[type="checkbox"] {
             width: 20px;
             height: 20px;
+            margin-right: 12px;
             cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-item.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
         }
 
         .button-group {
@@ -264,41 +326,118 @@
 
                     <div class="question">
                         <label class="question-label">Met wie woon ik? *</label>
-                        <span class="question-hint">Bijvoorbeeld: vader en moeder, alleen moeder, oma en opa, voogd, in een opvanghuis...</span>
-                        <textarea name="gezinssamenstelling" required></textarea>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="Vader en moeder" required>
+                                <span>Vader en moeder</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="Alleen moeder">
+                                <span>Alleen moeder</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="Alleen vader">
+                                <span>Alleen vader</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="Oma en/of opa">
+                                <span>Oma en/of opa</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="Voogd (Nidos)">
+                                <span>Voogd (Nidos)</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="In een opvanghuis/AZC">
+                                <span>In een opvanghuis/AZC</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gezinssamenstelling" value="other" id="gezin_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="gezin_other_input">
+                            <input type="text" name="gezinssamenstelling_anders" placeholder="Vul hier in met wie je woont...">
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Hoeveel broers en zussen heb ik?</label>
-                        <input type="text" name="broerszussen" placeholder="Bijvoorbeeld: 2 broers en 1 zus">
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="broerszussen" value="Geen">
+                                <span>Geen</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="broerszussen" value="1">
+                                <span>1</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="broerszussen" value="2">
+                                <span>2</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="broerszussen" value="3">
+                                <span>3</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="broerszussen" value="4 of meer">
+                                <span>4 of meer</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Waar woon ik? *</label>
-                        <select name="woonsituatie" required>
-                            <option value="">Kies een optie...</option>
-                            <option value="huis">In een huis/appartement</option>
-                            <option value="azc">In een AZC (asielzoekerscentrum)</option>
-                            <option value="opvang">In een opvanghuis</option>
-                            <option value="anders">Anders</option>
-                        </select>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="woonsituatie" value="In een huis/appartement" required>
+                                <span>In een huis/appartement</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="woonsituatie" value="In een AZC (asielzoekerscentrum)">
+                                <span>In een AZC (asielzoekerscentrum)</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="woonsituatie" value="In een opvanghuis">
+                                <span>In een opvanghuis</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="woonsituatie" value="other" id="woon_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="woon_other_input">
+                            <input type="text" name="woonsituatie_anders" placeholder="Vul hier in waar je woont...">
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Spreken mijn ouders/verzorgers Nederlands? *</label>
-                        <select name="ouders_nederlands" required>
-                            <option value="">Kies een optie...</option>
-                            <option value="ja">Ja, goed</option>
-                            <option value="beetje">Een beetje</option>
-                            <option value="nee">Nee, niet</option>
-                            <option value="nvt">Niet van toepassing (ik woon zonder ouders)</option>
-                        </select>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="ouders_nederlands" value="Ja, goed" required>
+                                <span>Ja, goed</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="ouders_nederlands" value="Een beetje">
+                                <span>Een beetje</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="ouders_nederlands" value="Nee, niet">
+                                <span>Nee, niet</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="ouders_nederlands" value="Niet van toepassing (ik woon zonder ouders)">
+                                <span>Niet van toepassing (ik woon zonder ouders)</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Zijn er bijzondere dingen thuis?</label>
-                        <span class="question-hint">Bijvoorbeeld: een ziek familielid, veel verhuizingen, weinig geld, religieuze regels...</span>
-                        <textarea name="bijzonderheden_thuis" placeholder="Je mag dit leeg laten als je het liever niet vertelt"></textarea>
+                        <span class="question-hint">Je mag dit leeg laten als je het liever niet vertelt</span>
+                        <textarea name="bijzonderheden_thuis" placeholder="Bijvoorbeeld: een ziek familielid, veel verhuizingen, weinig geld, religieuze regels..."></textarea>
                     </div>
                 </div>
 
@@ -311,39 +450,212 @@
 
                     <div class="question">
                         <label class="question-label">Mijn hobby's en wat ik in mijn vrije tijd doe *</label>
-                        <span class="question-hint">Bijvoorbeeld: voetballen, gamen, tekenen, muziek luisteren, TikTok kijken...</span>
-                        <textarea name="hobbys" required></textarea>
+                        <span class="question-hint">Kies alles wat je leuk vindt (meerdere antwoorden mogelijk)</span>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Voetballen">
+                                <span>Voetballen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Andere sport">
+                                <span>Andere sport</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Gamen">
+                                <span>Gamen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="TikTok/Instagram/Social media">
+                                <span>TikTok/Instagram/Social media</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Muziek luisteren">
+                                <span>Muziek luisteren</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Muziek maken/zingen/rappen">
+                                <span>Muziek maken/zingen/rappen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Tekenen/schilderen">
+                                <span>Tekenen/schilderen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Dansen">
+                                <span>Dansen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Lezen">
+                                <span>Lezen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Films/series kijken">
+                                <span>Films/series kijken</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Koken/bakken">
+                                <span>Koken/bakken</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="Chillen met vrienden">
+                                <span>Chillen met vrienden</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="hobbys[]" value="other" id="hobby_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="hobby_other_input">
+                            <input type="text" name="hobbys_anders" placeholder="Vul hier je andere hobby's in...">
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Sport ik in een club of vereniging?</label>
-                        <select name="sport_club">
-                            <option value="">Kies een optie...</option>
-                            <option value="ja">Ja</option>
-                            <option value="nee">Nee</option>
-                        </select>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="sport_club" value="Ja">
+                                <span>Ja</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="sport_club" value="Nee">
+                                <span>Nee</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Heb ik vrienden buiten school? *</label>
-                        <select name="vrienden_buiten_school" required>
-                            <option value="">Kies een optie...</option>
-                            <option value="ja_veel">Ja, veel</option>
-                            <option value="ja_paar">Ja, een paar</option>
-                            <option value="nee">Nee, nog niet</option>
-                        </select>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="vrienden_buiten_school" value="Ja, veel" required>
+                                <span>Ja, veel</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="vrienden_buiten_school" value="Ja, een paar">
+                                <span>Ja, een paar</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="vrienden_buiten_school" value="Nee, nog niet">
+                                <span>Nee, nog niet</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Waar ben ik goed in? Wat zijn mijn sterke punten? *</label>
-                        <span class="question-hint">Bijvoorbeeld: ik ben creatief, ik help graag anderen, ik ben goed in rekenen, ik werk hard...</span>
-                        <textarea name="kwaliteiten" required></textarea>
+                        <span class="question-hint">Kies alles wat bij jou past (meerdere antwoorden mogelijk)</span>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben creatief">
+                                <span>Ik ben creatief</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik help graag anderen">
+                                <span>Ik help graag anderen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben goed in rekenen">
+                                <span>Ik ben goed in rekenen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben goed in talen">
+                                <span>Ik ben goed in talen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik werk hard">
+                                <span>Ik werk hard</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben sportief">
+                                <span>Ik ben sportief</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben technisch">
+                                <span>Ik ben technisch</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben goed met mijn handen">
+                                <span>Ik ben goed met mijn handen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben sociaal">
+                                <span>Ik ben sociaal</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="Ik ben grappig">
+                                <span>Ik ben grappig</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="kwaliteiten[]" value="other" id="kwaliteit_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="kwaliteit_other_input">
+                            <input type="text" name="kwaliteiten_anders" placeholder="Vul hier je andere sterke punten in...">
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Waar ben ik in geïnteresseerd? *</label>
-                        <span class="question-hint">Bijvoorbeeld: computers, koken, zorg, bouwen, mode, dieren...</span>
-                        <textarea name="interesses" required></textarea>
+                        <span class="question-hint">Kies alles wat interessant is (meerdere antwoorden mogelijk)</span>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Computers/IT">
+                                <span>Computers/IT</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Koken">
+                                <span>Koken</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Zorg/mensen helpen">
+                                <span>Zorg/mensen helpen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Bouwen/timmeren">
+                                <span>Bouwen/timmeren</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Auto's/motoren">
+                                <span>Auto's/motoren</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Mode/kleding">
+                                <span>Mode/kleding</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Dieren">
+                                <span>Dieren</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Planten/tuinieren">
+                                <span>Planten/tuinieren</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Verkopen/winkel">
+                                <span>Verkopen/winkel</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Kunst/design">
+                                <span>Kunst/design</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Sport">
+                                <span>Sport</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="Muziek">
+                                <span>Muziek</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interesses[]" value="other" id="interesse_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="interesse_other_input">
+                            <input type="text" name="interesses_anders" placeholder="Vul hier je andere interesses in...">
+                        </div>
                     </div>
                 </div>
 
@@ -356,18 +668,95 @@
 
                     <div class="question">
                         <label class="question-label">Wat wil ik later worden? Wat voor werk wil ik doen? *</label>
-                        <span class="question-hint">Het mag ook zijn: ik weet het nog niet</span>
-                        <textarea name="toekomstperspectief" required></textarea>
+                        <textarea name="toekomstperspectief" placeholder="Schrijf hier wat je later wilt worden. Het mag ook zijn: ik weet het nog niet" required></textarea>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Welke vakken op school vind ik het leukst? *</label>
-                        <textarea name="favoriete_vakken" required></textarea>
+                        <span class="question-hint">Kies alles wat je leuk vindt (meerdere antwoorden mogelijk)</span>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Nederlands">
+                                <span>Nederlands</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Engels">
+                                <span>Engels</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Rekenen">
+                                <span>Rekenen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Gym">
+                                <span>Gym</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Tekenen">
+                                <span>Tekenen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Computer">
+                                <span>Computer</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="Algemene vakken">
+                                <span>Algemene vakken</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="favoriete_vakken[]" value="other" id="vak_fav_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="vak_fav_other_input">
+                            <input type="text" name="favoriete_vakken_anders" placeholder="Vul hier andere vakken in...">
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Welke vakken vind ik moeilijk?</label>
-                        <textarea name="moeilijke_vakken"></textarea>
+                        <span class="question-hint">Kies alles wat moeilijk is (meerdere antwoorden mogelijk)</span>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Nederlands">
+                                <span>Nederlands</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Engels">
+                                <span>Engels</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Rekenen">
+                                <span>Rekenen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Gym">
+                                <span>Gym</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Tekenen">
+                                <span>Tekenen</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Computer">
+                                <span>Computer</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Algemene vakken">
+                                <span>Algemene vakken</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="Geen, alles gaat goed">
+                                <span>Geen, alles gaat goed</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="moeilijke_vakken[]" value="other" id="vak_moeilijk_other">
+                                <span>Anders</span>
+                            </label>
+                        </div>
+                        <div class="other-input" id="vak_moeilijk_other_input">
+                            <input type="text" name="moeilijke_vakken_anders" placeholder="Vul hier andere vakken in...">
+                        </div>
                     </div>
                 </div>
 
@@ -380,17 +769,22 @@
 
                     <div class="question">
                         <label class="question-label">Gebruik ik medicijnen?</label>
-                        <select name="medicijngebruik">
-                            <option value="">Kies een optie...</option>
-                            <option value="ja">Ja</option>
-                            <option value="nee">Nee</option>
-                        </select>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="medicijngebruik" value="Ja">
+                                <span>Ja</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="medicijngebruik" value="Nee">
+                                <span>Nee</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="question">
                         <label class="question-label">Zijn er dingen met mijn gezondheid die de school moet weten?</label>
-                        <span class="question-hint">Bijvoorbeeld: ADHD, dyslexie, angsten, lichamelijke beperkingen... Je mag dit leeg laten.</span>
-                        <textarea name="medisch_bijzonderheden" placeholder="Je mag dit leeg laten als je het liever niet vertelt"></textarea>
+                        <span class="question-hint">Je mag dit leeg laten als je het liever niet vertelt</span>
+                        <textarea name="medisch_bijzonderheden" placeholder="Bijvoorbeeld: ADHD, dyslexie, angsten, lichamelijke beperkingen..."></textarea>
                     </div>
                 </div>
 
@@ -404,7 +798,7 @@
                     <div class="question">
                         <label class="question-label">Is er nog iets anders dat ik wil vertellen?</label>
                         <span class="question-hint">Bijvoorbeeld: dingen die mij helpen om beter te leren, wat ik moeilijk vind, wat ik graag wil...</span>
-                        <textarea name="overig"></textarea>
+                        <textarea name="overig" placeholder="Je mag dit leeg laten"></textarea>
                     </div>
                 </div>
 
@@ -427,23 +821,89 @@
     <script>
         // Auto-save naar localStorage
         const form = document.getElementById('leerlingForm');
-        const inputs = form.querySelectorAll('input, textarea, select');
+        const inputs = form.querySelectorAll('input, textarea');
 
         // Laad opgeslagen data
         inputs.forEach(input => {
             const saved = localStorage.getItem('leerling_' + input.name);
             if (saved && input.type !== 'submit') {
-                input.value = saved;
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    if (input.value === saved) {
+                        input.checked = true;
+                        if (input.type === 'radio') {
+                            input.closest('.radio-item').classList.add('selected');
+                        } else {
+                            input.closest('.checkbox-item').classList.add('selected');
+                        }
+                    }
+                } else {
+                    input.value = saved;
+                }
             }
+        });
 
-            // Save on change
-            input.addEventListener('change', () => {
-                localStorage.setItem('leerling_' + input.name, input.value);
-            });
+        // Radio button styling en "Anders" logic
+        document.querySelectorAll('.radio-item').forEach(item => {
+            const radio = item.querySelector('input[type="radio"]');
+            radio.addEventListener('change', function() {
+                // Remove selected class from all items in this group
+                const name = this.name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                    r.closest('.radio-item').classList.remove('selected');
+                });
+                // Add to current
+                if (this.checked) {
+                    item.classList.add('selected');
+                    localStorage.setItem('leerling_' + this.name, this.value);
+                }
 
-            input.addEventListener('input', () => {
-                localStorage.setItem('leerling_' + input.name, input.value);
+                // Show/hide "Anders" input
+                if (this.value === 'other') {
+                    const otherId = this.id.replace('_other', '_other_input');
+                    document.getElementById(otherId).classList.add('show');
+                } else {
+                    // Hide all "Anders" inputs for this question
+                    const parentQuestion = this.closest('.question');
+                    parentQuestion.querySelectorAll('.other-input').forEach(oi => {
+                        oi.classList.remove('show');
+                    });
+                }
             });
+        });
+
+        // Checkbox styling
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    item.classList.add('selected');
+                    localStorage.setItem('leerling_' + this.name + this.value, 'checked');
+                    
+                    // Show "Anders" input if this is the "Anders" checkbox
+                    if (this.value === 'other') {
+                        const otherId = this.id.replace('_other', '_other_input');
+                        document.getElementById(otherId).classList.add('show');
+                    }
+                } else {
+                    item.classList.remove('selected');
+                    localStorage.removeItem('leerling_' + this.name + this.value);
+                    
+                    // Hide "Anders" input
+                    if (this.value === 'other') {
+                        const otherId = this.id.replace('_other', '_other_input');
+                        document.getElementById(otherId).classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Save text inputs
+        inputs.forEach(input => {
+            if (input.type !== 'radio' && input.type !== 'checkbox') {
+                input.addEventListener('input', () => {
+                    localStorage.setItem('leerling_' + input.name, input.value);
+                });
+            }
         });
 
         // Form submit
@@ -456,8 +916,24 @@
                 antwoorden: {}
             };
 
+            // Verzamel alle checkbox arrays
+            const checkboxGroups = {};
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                const name = cb.name.replace('[]', '');
+                if (!checkboxGroups[name]) checkboxGroups[name] = [];
+                checkboxGroups[name].push(cb.value);
+            });
+
+            // Verzamel alle andere data
             for (let [key, value] of formData.entries()) {
-                data.antwoorden[key] = value;
+                if (!key.includes('[]')) {
+                    data.antwoorden[key] = value;
+                }
+            }
+
+            // Voeg checkbox data toe
+            for (let [key, values] of Object.entries(checkboxGroups)) {
+                data.antwoorden[key] = values.join(', ');
             }
 
             // Maak e-mail body
@@ -465,29 +941,29 @@
 
 Hierbij stuur ik mijn ingevulde vragenlijst voor het OPP.
 
-Mijn gegevens:
+--- OVER MEZELF ---
 Naam: ${data.antwoorden.voornaam || '[Niet ingevuld]'}
 Leeftijd: ${data.antwoorden.leeftijd || '[Niet ingevuld]'}
 Land van herkomst: ${data.antwoorden.land || '[Niet ingevuld]'}
 
 --- MIJN THUIS ---
-Met wie ik woon: ${data.antwoorden.gezinssamenstelling || '[Niet ingevuld]'}
+Met wie ik woon: ${data.antwoorden.gezinssamenstelling || '[Niet ingevuld]'}${data.antwoorden.gezinssamenstelling_anders ? ' - ' + data.antwoorden.gezinssamenstelling_anders : ''}
 Broers en zussen: ${data.antwoorden.broerszussen || '[Niet ingevuld]'}
-Waar ik woon: ${data.antwoorden.woonsituatie || '[Niet ingevuld]'}
+Waar ik woon: ${data.antwoorden.woonsituatie || '[Niet ingevuld]'}${data.antwoorden.woonsituatie_anders ? ' - ' + data.antwoorden.woonsituatie_anders : ''}
 Ouders spreken Nederlands: ${data.antwoorden.ouders_nederlands || '[Niet ingevuld]'}
 Bijzonderheden thuis: ${data.antwoorden.bijzonderheden_thuis || '[Niet ingevuld]'}
 
 --- WAT IK LEUK VIND ---
-Mijn hobby's: ${data.antwoorden.hobbys || '[Niet ingevuld]'}
+Mijn hobby's: ${data.antwoorden['hobbys'] || '[Niet ingevuld]'}${data.antwoorden.hobbys_anders ? ' - ' + data.antwoorden.hobbys_anders : ''}
 Sport in club: ${data.antwoorden.sport_club || '[Niet ingevuld]'}
 Vrienden buiten school: ${data.antwoorden.vrienden_buiten_school || '[Niet ingevuld]'}
-Waar ik goed in ben: ${data.antwoorden.kwaliteiten || '[Niet ingevuld]'}
-Mijn interesses: ${data.antwoorden.interesses || '[Niet ingevuld]'}
+Waar ik goed in ben: ${data.antwoorden['kwaliteiten'] || '[Niet ingevuld]'}${data.antwoorden.kwaliteiten_anders ? ' - ' + data.antwoorden.kwaliteiten_anders : ''}
+Mijn interesses: ${data.antwoorden['interesses'] || '[Niet ingevuld]'}${data.antwoorden.interesses_anders ? ' - ' + data.antwoorden.interesses_anders : ''}
 
 --- MIJN TOEKOMST ---
 Wat ik later wil worden: ${data.antwoorden.toekomstperspectief || '[Niet ingevuld]'}
-Favoriete vakken: ${data.antwoorden.favoriete_vakken || '[Niet ingevuld]'}
-Moeilijke vakken: ${data.antwoorden.moeilijke_vakken || '[Niet ingevuld]'}
+Favoriete vakken: ${data.antwoorden['favoriete_vakken'] || '[Niet ingevuld]'}${data.antwoorden.favoriete_vakken_anders ? ' - ' + data.antwoorden.favoriete_vakken_anders : ''}
+Moeilijke vakken: ${data.antwoorden['moeilijke_vakken'] || '[Niet ingevuld]'}${data.antwoorden.moeilijke_vakken_anders ? ' - ' + data.antwoorden.moeilijke_vakken_anders : ''}
 
 --- MIJN GEZONDHEID ---
 Medicijngebruik: ${data.antwoorden.medicijngebruik || '[Niet ingevuld]'}
@@ -501,11 +977,6 @@ Datum ingevuld: ${new Date().toLocaleDateString('nl-NL')}
 Met vriendelijke groet,
 ${data.antwoorden.voornaam || '[Leerling]'}`;
 
-            // Ook JSON als attachment (als fallback)
-            const jsonData = JSON.stringify(data, null, 2);
-            const blob = new Blob([jsonData], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            
             // Open mailto met e-mail body
             const mailtoLink = `mailto:b.snijder@het-erasmus.nl?subject=Leerling Vragenlijst - ${data.antwoorden.voornaam || 'Onbekend'}&body=${encodeURIComponent(emailBody)}`;
             
@@ -518,6 +989,9 @@ ${data.antwoorden.voornaam || '[Leerling]'}`;
             }, 8000);
 
             // Download ook JSON backup
+            const jsonData = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = `leerling_gegevens_${data.antwoorden.voornaam || 'onbekend'}_${new Date().toISOString().split('T')[0]}.json`;
@@ -526,10 +1000,26 @@ ${data.antwoorden.voornaam || '[Leerling]'}`;
 
         function resetForm() {
             if (confirm('Weet je zeker dat je alle antwoorden wilt wissen?')) {
-                inputs.forEach(input => {
-                    localStorage.removeItem('leerling_' + input.name);
+                // Clear all localStorage
+                const keys = Object.keys(localStorage);
+                keys.forEach(key => {
+                    if (key.startsWith('leerling_')) {
+                        localStorage.removeItem(key);
+                    }
                 });
+                
+                // Reset form
                 form.reset();
+                
+                // Remove all selected classes
+                document.querySelectorAll('.radio-item, .checkbox-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                
+                // Hide all "Anders" inputs
+                document.querySelectorAll('.other-input').forEach(oi => {
+                    oi.classList.remove('show');
+                });
             }
         }
     </script>
